@@ -247,11 +247,12 @@ class Events extends \XoopsObject
         }
 
         // Permissions
-        $memberHandler    = \xoops_getHandler('member');
-        $groupList        = $memberHandler->getGroupList();
+        $memberHandler = \xoops_getHandler('member');
+        $groupList = $memberHandler->getGroupList();
         $grouppermHandler = \xoops_getHandler('groupperm');
+
         if ($this->isNew()) {
-            $groupsIdsView = $grouppermHandler->getGroupIds('wgholiday_defaultview', 4, $GLOBALS['xoopsModule']->getVar('mid'));
+            $groupsIdsView = \array_keys($groupList);
         } else {
             $groupsIdsView = $grouppermHandler->getGroupIds('wgholiday_eventview', $this->getVar('id'), $GLOBALS['xoopsModule']->getVar('mid'));
         }
@@ -300,6 +301,9 @@ class Events extends \XoopsObject
         $useHeader     = (bool)$helper->getConfig('use_header');
         $useFooter     = (bool)$helper->getConfig('use_footer');
         $typeOnOff     = (int)$helper->getConfig('type_onoff');
+
+        $headerDisplay = 0;
+        $footerDisplay = 0;
 
         // get header text
         $ret['header_text'] = '';

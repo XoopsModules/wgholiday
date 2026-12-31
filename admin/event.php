@@ -136,11 +136,11 @@ switch ($op) {
         $GLOBALS['xoopsTpl']->assign('buttons', $adminObject->renderButton('left'));
         // Request source
         $evIdSource = Request::getInt('id_source');
-        if (!is_object($evIdSource)) {
-            \redirect_header('index.php', 3, \_AM_WGHOLIDAY_INVALID_PARAM);
-        }
         // Get Form
         $eventObjSource = $eventsHandler->get($evIdSource);
+        if (!is_object($eventObjSource)) {
+            \redirect_header('index.php', 3, \_AM_WGHOLIDAY_INVALID_PARAM);
+        }
         $eventObj = $eventObjSource->xoopsClone();
         $form = $eventObj->getFormEvents();
         $GLOBALS['xoopsTpl']->assign('form', $form->render());
